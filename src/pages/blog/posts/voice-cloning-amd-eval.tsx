@@ -42,19 +42,13 @@ const VoiceCloningAmdEval = () => (
       </li>
     </ul>
 
-    <p>
-      <a href="/blog/transcription-local-vs-teams-copilot">
-        Link to previous benchmark: Local Transcription vs Teams Copilot — 42-21
-      </a>
-    </p>
-
     <hr />
 
     <h2>How This Started</h2>
 
     <p>
-      We built a local transcription pipeline that{' '}
-      <a href="/blog/transcription-local-vs-teams-copilot">beat Teams Copilot 42–21</a> on a 4-hour Romanian
+      We built a local transcription pipeline that
+      beat Teams Copilot 42–21 on a 4-hour Romanian
       meeting. The question: can we do the same for speech synthesis?
     </p>
 

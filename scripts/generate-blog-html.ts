@@ -30,11 +30,6 @@ const posts = [
     description: 'We benchmarked APEX and REAP quantization across three Qwen3.5 models — 35B, 97B, and 122B — on an AMD Ryzen AI Max+ 395. The 35B agent dropped from 34.4 GB to 22.8 GB with perplexity below F16. Q4_0 KV cache promoted to production. TurboQuant blocked on Vulkan — ROCm is the unlock path.',
   },
   {
-    slug: 'transcription-local-vs-teams-copilot',
-    title: 'Local Whisper vs Teams Copilot: 42/45 to 21/45 on a 4-Hour Romanian Meeting',
-    description: 'We benchmarked a fully local whisper.cpp pipeline against Microsoft Teams Copilot on a 4-hour Romanian business meeting. Manual grading: 42/45 vs 21/45. The open-source stack won on text accuracy, number parsing, and technical vocabulary — at zero recurring cost.',
-  },
-  {
     slug: 'opus-46-ghostty-fix-strategy',
     title: 'The Scaffold Was the Variable, Not the Model',
     description: 'A case study in workflow scaffolding: how structured investigation prompts steered Claude Opus 4.6 to independently reproduce a shipped Ghostty bug fix across three experimental runs.',
