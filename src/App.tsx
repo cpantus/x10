@@ -7,7 +7,6 @@
 import React, { useEffect, useState, useRef, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, Bot, Zap, Network, Shield, ChevronDown, Search, Users, Target, Check, Calculator, X, Server, Cpu, CheckSquare, Settings, Edit2, Save, Scale, Lock, Menu } from 'lucide-react';
-import AIChat from './components/AIChat';
 import HeroBackground from './components/heroes/HeroBackground';
 import type { HeroVariant } from './components/heroes/types';
 import LogoIcon from './components/logos/LogoIcon';
@@ -15,6 +14,9 @@ import type { LogoVariant } from './components/logos/types';
 import SEOMeta from './components/SEOMeta';
 import { events as analytics } from './utils/analytics';
 import { useDesignVariant } from './context/DesignVariantContext';
+
+// The AI chat is off: a key in browser code is public. Bring it back only behind a server.
+const openContact = () => { window.location.href = 'mailto:contact@x10.ro'; };
 
 // --- Design Tokens & Assets ---
 
@@ -103,7 +105,7 @@ const Navbar = ({ logoVariant }: { logoVariant: LogoVariant }) => {
             transition: { duration: 0.1, delay: 0 }
           }}
           whileTap={{ scale: 0.95 }}
-          onClick={() => { analytics.ctaClick('navbar_consultation'); window.dispatchEvent(new Event('openChat')); }}
+          onClick={() => { analytics.ctaClick('navbar_consultation'); openContact(); }}
           className="hidden md:flex items-center relative px-6 py-2.5 border border-white/20 text-white text-xs uppercase tracking-widest backdrop-blur-md bg-black/30 group overflow-hidden btn-glow font-mono"
         >
           <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-white/20 to-white/40 translate-y-full group-hover:translate-y-0 transition-transform duration-100 ease-out" />
@@ -168,7 +170,7 @@ const Navbar = ({ logoVariant }: { logoVariant: LogoVariant }) => {
 
               <div className="mt-auto pt-8 border-t border-white/10">
                 <button
-                  onClick={() => { setMobileOpen(false); window.dispatchEvent(new Event('openChat')); }}
+                  onClick={() => { setMobileOpen(false); openContact(); }}
                   className="block w-full text-center px-6 py-3 border text-white text-xs uppercase tracking-widest font-mono"
                   style={{ borderColor: 'var(--color-accent-primary)', color: 'var(--color-accent-primary)' }}
                 >
@@ -353,7 +355,7 @@ const HeroContent = () => {
             boxShadow: "0 0 40px var(--color-accent-glow-strong)"
           }}
           whileTap={{ scale: 0.95 }}
-          onClick={() => { analytics.ctaClick('hero_strategy_call'); window.dispatchEvent(new Event('openChat')); }}
+          onClick={() => { analytics.ctaClick('hero_strategy_call'); openContact(); }}
           className="group relative px-9 py-4 bg-white text-black overflow-hidden cursor-pointer shadow-[0_0_30px_rgba(255,255,255,0.1)] btn-glow"
         >
           <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-accent-secondary/40 to-accent-primary/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out" />
@@ -1005,7 +1007,7 @@ const ROICalculatorSection = () => {
                                 Capital returned to strategy
                             </div>
                             <button
-                                onClick={() => { analytics.ctaClick('roi_calculator_cta'); window.dispatchEvent(new Event('openChat')); }}
+                                onClick={() => { analytics.ctaClick('roi_calculator_cta'); openContact(); }}
                                 className="text-black px-6 py-2.5 rounded font-bold text-sm uppercase tracking-widest transition-colors btn-glow inline-flex items-center gap-2"
                                 style={{ background: 'var(--color-accent-primary)' }}
                             >
@@ -1228,7 +1230,7 @@ const ResultsSection = () => (
             <div className="text-center mt-12">
                 <p className="text-gray-400 mb-4">We can show you similar numbers for your industry.</p>
                 <button
-                    onClick={() => { analytics.ctaClick('case_studies_cta'); window.dispatchEvent(new Event('openChat')); }}
+                    onClick={() => { analytics.ctaClick('case_studies_cta'); openContact(); }}
                     className="text-black px-8 py-3 rounded font-bold uppercase tracking-widest transition-colors btn-glow inline-flex items-center gap-2"
                     style={{ background: 'var(--color-accent-primary)' }}
                 >
@@ -1250,7 +1252,7 @@ const Footer = () => (
             <div className="flex gap-8 text-sm text-gray-400">
                 <a href="#how-it-works" className="hover:text-accent-400 transition-colors">How It Works</a>
                 <a href="#case-studies" className="hover:text-accent-400 transition-colors">Results</a>
-                <button onClick={() => window.dispatchEvent(new Event('openChat'))} className="hover:text-accent-400 transition-colors">Contact</button>
+                <button onClick={() => openContact()} className="hover:text-accent-400 transition-colors">Contact</button>
             </div>
             <div className="text-center md:text-right">
                 <div className="flex gap-4 text-xs text-gray-500 mb-2 justify-center md:justify-end">
@@ -1385,8 +1387,6 @@ const App: React.FC = () => {
         <ResultsSection />
         <Footer />
       </div>
-
-      <AIChat />
     </div>
   );
 }
